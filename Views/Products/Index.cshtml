@@ -1,0 +1,132 @@
+@model IEnumerable<PiceTimeFullMVC.Models.Product>
+
+@{
+    ViewData["Title"] = "Sản Phẩm";
+}
+
+<!-- Page Header -->
+<section class="page-header text-center py-5" style="background: linear-gradient(135deg, #87CEEB, #FFD700); color: white;">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Bánh Mousse Mùa Hè</h1>
+        <p class="lead fs-5" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Khám phá những chiếc bánh mousse tươi mát và hấp dẫn cho những ngày nắng!</p>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Search and Filter -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <input type="text" id="searchInput" class="form-control form-control-lg" placeholder="Tìm kiếm sản phẩm..." style="border-radius: 25px; border: 2px solid #FF6347;">
+            </div>
+            <div class="col-md-6 text-end">
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="sort" id="sort-price-low" autocomplete="off">
+                    <label class="btn btn-outline-primary rounded-pill me-2" for="sort-price-low">Giá Thấp → Cao</label>
+                    <input type="radio" class="btn-check" name="sort" id="sort-price-high" autocomplete="off">
+                    <label class="btn btn-outline-primary rounded-pill me-2" for="sort-price-high">Giá Cao → Thấp</label>
+                    <input type="radio" class="btn-check" name="sort" id="sort-name" autocomplete="off" checked>
+                    <label class="btn btn-outline-primary rounded-pill" for="sort-name">Tên A-Z</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="row g-4" id="productsGrid">
+            @foreach (var item in Model)
+            {
+                <div class="col-xl-3 col-lg-4 col-md-6 product-item" data-name="@item.Name.ToLower()" data-price="@item.Price">
+                    <div class="card h-100 border-0 shadow-lg product-card">
+                        <div class="position-relative overflow-hidden">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height: 250px; object-fit: cover; transition: transform 0.3s ease;">
+                            }
+                            else
+                            {
+                                <div class="card-img-top bg-gradient d-flex align-items-center justify-content-center text-white" style="height: 250px; background: linear-gradient(45deg, #FF6347, #FFD700);">
+                                    <i class="fas fa-birthday-cake fa-3x"></i>
+                                </div>
+                            }
+                            <div class="card-img-overlay d-flex align-items-center justify-content-center opacity-0 hover-overlay" style="background: rgba(255, 99, 71, 0.9); transition: opacity 0.3s ease;">
+                                <form method="post" asp-controller="Cart" asp-action="AddToCart" class="text-center">
+                                    <input type="hidden" name="productId" value="@item.Id" />
+                                    <input type="hidden" name="quantity" value="1" />
+                                    <button type="submit" class="btn btn-light btn-lg mb-2">
+                                        <i class="fas fa-cart-plus me-2"></i>Thêm Vào Giỏ
+                                    </button>
+                                    <br>
+                                    <small class="text-white">Số lượng: 1</small>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold mb-2" style="color: #FF6347;">@item.Name</h5>
+                            <p class="card-text text-muted small mb-3">@item.Description</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-warning text-dark fs-6 px-3 py-2 fw-bold">@item.Price.ToString("C")</span>
+                                <form method="post" asp-controller="Cart" asp-action="AddToCart" class="d-inline">
+                                    <input type="hidden" name="productId" value="@item.Id" />
+                                    <input type="hidden" name="quantity" value="1" />
+                                    <button type="submit" class="btn btn-success btn-sm rounded-pill px-3">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                <h3 class="text-muted">Không tìm thấy sản phẩm nào</h3>
+                <p class="text-muted">Hãy thử tìm kiếm với từ khóa khác</p>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const products = document.querySelectorAll('.product-item');
+            
+            products.forEach(product => {
+                const name = product.dataset.name;
+                if (name.includes(searchTerm)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        });
+
+        // Sort functionality
+        document.querySelectorAll('input[name="sort"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const sortBy = this.id;
+                const productsGrid = document.getElementById('productsGrid');
+                const products = Array.from(productsGrid.children);
+                
+                products.sort((a, b) => {
+                    if (sortBy === 'sort-price-low') {
+                        return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+                    } else if (sortBy === 'sort-price-high') {
+                        return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+                    } else {
+                        return a.dataset.name.localeCompare(b.dataset.name);
+                    }
+                });
+                
+                products.forEach(product => productsGrid.appendChild(product));
+            });
+        });
+    </script>
+}

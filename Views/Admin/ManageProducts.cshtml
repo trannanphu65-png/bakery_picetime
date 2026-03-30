@@ -1,0 +1,163 @@
+@model IEnumerable<PiceTimeFullMVC.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản Lý Sản Phẩm";
+}
+
+<!-- Page Header -->
+<section class="page-header text-center py-4" style="background: linear-gradient(135deg, #FF6347, #FFD700); color: white;">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+            <i class="fas fa-birthday-cake me-3"></i>Quản Lý Sản Phẩm
+        </h1>
+        <p class="mb-0">Thêm, sửa, xóa các sản phẩm trong cửa hàng</p>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Add Product Button -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold" style="color: #FF6347;">Danh Sách Sản Phẩm (@Model.Count())</h3>
+            <a href="/Admin/CreateProduct" class="btn btn-success btn-lg px-4 py-2">
+                <i class="fas fa-plus me-2"></i>Thêm Sản Phẩm Mới
+            </a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-birthday-cake fa-5x text-muted mb-4"></i>
+                <h4 class="text-muted mb-3">Chưa có sản phẩm nào</h4>
+                <p class="text-muted mb-4">Hãy thêm sản phẩm đầu tiên cho cửa hàng của bạn!</p>
+                <a href="/Admin/CreateProduct" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus me-2"></i>Thêm Sản Phẩm Đầu Tiên
+                </a>
+            </div>
+        }
+        else
+        {
+            <!-- Search and Filter -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" id="searchInput" class="form-control form-control-lg" placeholder="Tìm kiếm sản phẩm..." style="border-radius: 25px; border: 2px solid #FF6347;">
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <div class="btn-group" role="group">
+                                <input type="radio" class="btn-check" name="sort" id="sort-name" autocomplete="off" checked>
+                                <label class="btn btn-outline-primary rounded-pill me-2" for="sort-name">Tên A-Z</label>
+                                <input type="radio" class="btn-check" name="sort" id="sort-price-low" autocomplete="off">
+                                <label class="btn btn-outline-primary rounded-pill me-2" for="sort-price-low">Giá Thấp → Cao</label>
+                                <input type="radio" class="btn-check" name="sort" id="sort-price-high" autocomplete="off">
+                                <label class="btn btn-outline-primary rounded-pill" for="sort-price-high">Giá Cao → Thấp</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="card border-0 shadow-lg">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="productsTable">
+                        <thead class="table-dark" style="background: linear-gradient(135deg, #FF6347, #FFD700);">
+                            <tr>
+                                <th class="py-3"><i class="fas fa-image me-2"></i>Hình Ảnh</th>
+                                <th class="py-3"><i class="fas fa-tag me-2"></i>Tên Sản Phẩm</th>
+                                <th class="py-3"><i class="fas fa-dollar-sign me-2"></i>Giá</th>
+                                <th class="py-3"><i class="fas fa-align-left me-2"></i>Mô Tả</th>
+                                <th class="py-3 text-center"><i class="fas fa-cogs me-2"></i>Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="product-row" data-name="@item.Name.ToLower()" data-price="@item.Price">
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                        {
+                                            <img src="@item.ImageUrl" alt="@item.Name" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">
+                                        }
+                                        else
+                                        {
+                                            <div class="bg-light d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 8px;">
+                                                <i class="fas fa-birthday-cake text-muted"></i>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <strong class="text-primary">@item.Name</strong>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-warning text-dark fs-6 px-3 py-2">@item.Price.ToString("C")</span>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">@(item.Description?.Length > 50 ? item.Description.Substring(0, 50) + "..." : item.Description)</small>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <a href="/Admin/EditProduct/@item.Id" class="btn btn-outline-warning btn-sm" title="Sửa">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="/Admin/DeleteProduct/@item.Id" class="btn btn-outline-danger btn-sm" title="Xóa">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        <!-- Back to Dashboard -->
+        <div class="text-center mt-4">
+            <a href="/Admin" class="btn btn-outline-secondary btn-lg px-4 py-2">
+                <i class="fas fa-arrow-left me-2"></i>Quay Lại Dashboard
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Search functionality
+        document.getElementById('searchInput')?.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('.product-row');
+
+            rows.forEach(row => {
+                const name = row.dataset.name;
+                if (name.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Sort functionality
+        document.querySelectorAll('input[name="sort"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const tbody = document.querySelector('#productsTable tbody');
+                const rows = Array.from(tbody.children);
+
+                rows.sort((a, b) => {
+                    if (this.id === 'sort-price-low') {
+                        return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+                    } else if (this.id === 'sort-price-high') {
+                        return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+                    } else {
+                        return a.dataset.name.localeCompare(b.dataset.name);
+                    }
+                });
+
+                rows.forEach(row => tbody.appendChild(row));
+            });
+        });
+    </script>
+}

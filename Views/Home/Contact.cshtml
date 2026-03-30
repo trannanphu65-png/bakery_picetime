@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<section class="py-5">
+    <div class="container">
+        <h1 class="text-center mb-4" style="color: #FF6347;">Liên Hệ Với Chúng Tôi</h1>
+        <div class="row">
+            <div class="col-md-6">
+                <h3>Thông Tin Liên Hệ</h3>
+                <p><i class="fas fa-phone"></i> Điện thoại: 1800 8287</p>
+                <p><i class="fas fa-envelope"></i> Email: contact@pictime.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Địa chỉ: TP. Hồ Chí Minh, Việt Nam</p>
+                <p><i class="fas fa-clock"></i> Giờ làm việc: 8:00 - 18:00 hàng ngày</p>
+            </div>
+            <div class="col-md-6">
+                <h3>Gửi Tin Nhắn</h3>
+                <form>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Tên</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Tin nhắn</label>
+                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Gửi</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

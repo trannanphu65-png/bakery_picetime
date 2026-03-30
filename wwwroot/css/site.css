@@ -1,0 +1,315 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background: linear-gradient(to bottom, #87CEEB, #FFD700); /* Summer sky to sun */
+  font-family: 'Arial', sans-serif;
+  color: white; /* White text */
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* Summer Theme Styles */
+.navbar {
+  background-color: #ADD8E6 !important; /* Pastel blue */
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid #FFD700;
+}
+
+.navbar-brand {
+  color: white !important;
+  font-family: 'Pacifico', cursive;
+  font-size: 1.5rem;
+}
+
+.nav-link {
+  color: white !important;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #FFD700 !important;
+}
+
+.btn-primary {
+  background-color: #FF6347; /* Coral */
+  border-color: #FF6347;
+}
+
+.btn-primary:hover {
+  background-color: #FF4500; /* Orange Red */
+}
+
+.btn-success {
+  background-color: #32CD32; /* Lime Green */
+  border-color: #32CD32;
+}
+
+.btn-warning {
+  background-color: #FFD700; /* Gold */
+  border-color: #FFD700;
+  color: #333;
+}
+
+.btn-danger {
+  background-color: #FF69B4; /* Hot Pink */
+  border-color: #FF69B4;
+}
+
+.card {
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.rounded {
+  border-radius: 20px !important;
+  transition: all 0.3s ease;
+}
+
+/* Hero Section Animation */
+.hero-section {
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card Animations */
+.card {
+  animation: fadeIn 0.6s ease-out;
+  animation-fill-mode: both;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button Hover Effects */
+.btn {
+  transition: all 0.3s ease;
+  border-radius: 25px;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* Form Styles */
+.form-control {
+  border-radius: 15px;
+  border: 2px solid #FFD700;
+  transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #FF6347;
+  box-shadow: 0 0 0 0.2rem rgba(255, 99, 71, 0.25);
+}
+
+/* Table Styles */
+.table {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.table thead th {
+  background-color: #FF6347;
+  color: white;
+  border: none;
+}
+
+/* Alert Styles */
+.alert {
+  border-radius: 15px;
+  border: none;
+}
+
+/* Responsive Improvements */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 50px 0;
+  }
+  
+  .display-3 {
+    font-size: 2.5rem;
+  }
+  
+  .card {
+    margin-bottom: 20px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF6347;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF4500;
+}
+
+/* Additional Animations */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Card Hover Effects */
+.card:hover .card-img-top {
+  transform: scale(1.1);
+}
+
+.hover-overlay {
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .hover-overlay {
+  opacity: 1 !important;
+}
+
+/* Badge Styles */
+.badge {
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.shadow {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1) !important;
+}
+
+.rounded:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+}
+
+.table {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+h1, h2, h3 {
+  color: white;
+}
+/* màu chính dùng chung */
+.text-main {
+    color: #FF6347;
+}
+
+/* tiêu đề nhỏ */
+.section-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* đoạn text */
+.about-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+/* ảnh */
+.about-img {
+    max-width: 100%;
+    transition: transform 0.3s ease;
+}
+
+.about-img:hover {
+    transform: scale(1.05);
+}

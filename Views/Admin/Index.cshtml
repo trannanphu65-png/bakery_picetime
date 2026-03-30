@@ -1,0 +1,167 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<!-- Admin Header -->
+<section class="admin-header text-center py-4" style="background: linear-gradient(135deg, #FF6347, #FFD700); color: white;">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+            <i class="fas fa-cog me-3"></i>Admin Dashboard
+        </h1>
+        <p class="mb-0">Quản lý website PiceTime với giao diện mùa hè sôi động</p>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Welcome Alert -->
+        <div class="alert alert-info border-0 shadow-sm mb-4" style="background: linear-gradient(135deg, rgba(135, 206, 235, 0.8), rgba(255, 215, 0, 0.8)); color: white; border-radius: 15px;">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-sun fa-2x me-3"></i>
+                <div>
+                    <h5 class="mb-1">Chào mừng đến với bảng điều khiển Admin!</h5>
+                    <p class="mb-0">Hãy tận hưởng việc quản lý website với theme mùa hè mát mẻ!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-5 g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-lg text-center h-100" style="background: linear-gradient(135deg, #FF6347, #FF8C69); color: white;">
+                    <div class="card-body py-4">
+                        <i class="fas fa-birthday-cake fa-3x mb-3"></i>
+                        <h3 class="card-title fw-bold">@ViewBag.ProductCount</h3>
+                        <p class="card-text mb-0">Tổng Sản Phẩm</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-lg text-center h-100" style="background: linear-gradient(135deg, #32CD32, #90EE90); color: white;">
+                    <div class="card-body py-4">
+                        <i class="fas fa-users fa-3x mb-3"></i>
+                        <h3 class="card-title fw-bold">0</h3>
+                        <p class="card-text mb-0">Tổng Người Dùng</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-lg text-center h-100" style="background: linear-gradient(135deg, #FFD700, #FFFF00); color: #333;">
+                    <div class="card-body py-4">
+                        <i class="fas fa-chart-line fa-3x mb-3"></i>
+                        <h3 class="card-title fw-bold">0</h3>
+                        <p class="card-text mb-0">Đơn Hàng Hôm Nay</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Management Cards -->
+        <h3 class="text-center mb-4 fw-bold" style="color: #FF6347;">Công Cụ Quản Lý</h3>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-lg management-card" style="transition: all 0.3s ease;">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-circle mb-3 mx-auto" style="width: 80px; height: 80px; background: linear-gradient(135deg, #FF6347, #FFD700); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                            <i class="fas fa-birthday-cake fa-2x"></i>
+                        </div>
+                        <h5 class="card-title fw-bold mb-3" style="color: #FF6347;">Quản Lý Sản Phẩm</h5>
+                        <p class="card-text text-muted mb-4">Xem, thêm, sửa, xóa sản phẩm trong cửa hàng</p>
+                        <a href="/Admin/ManageProducts" class="btn btn-primary btn-lg px-4 py-2 w-100">
+                            <i class="fas fa-arrow-right me-2"></i>Đến Trang Sản Phẩm
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-lg management-card" style="transition: all 0.3s ease;">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-circle mb-3 mx-auto" style="width: 80px; height: 80px; background: linear-gradient(135deg, #32CD32, #90EE90); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                            <i class="fas fa-users fa-2x"></i>
+                        </div>
+                        <h5 class="card-title fw-bold mb-3" style="color: #32CD32;">Quản Lý Người Dùng</h5>
+                        <p class="card-text text-muted mb-4">Xem và quản lý tài khoản người dùng</p>
+                        <a href="/Admin/ManageUsers" class="btn btn-success btn-lg px-4 py-2 w-100">
+                            <i class="fas fa-arrow-right me-2"></i>Đến Trang Người Dùng
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-lg management-card" style="transition: all 0.3s ease;">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-circle mb-3 mx-auto" style="width: 80px; height: 80px; background: linear-gradient(135deg, #FFD700, #FFFFE0); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #333;">
+                            <i class="fas fa-chart-bar fa-2x"></i>
+                        </div>
+                        <h5 class="card-title fw-bold mb-3" style="color: #FFD700;">Thống Kê</h5>
+                        <p class="card-text text-muted mb-4">Xem báo cáo và thống kê của website</p>
+                        <a href="/Admin/Statistics" class="btn btn-warning btn-lg px-4 py-2 w-100">
+                            <i class="fas fa-arrow-right me-2"></i>Xem Thống Kê
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-header bg-gradient text-white text-center py-3" style="background: linear-gradient(135deg, #FF6347, #FFD700);">
+                        <h5 class="mb-0 fw-bold">
+                            <i class="fas fa-bolt me-2"></i>Hành Động Nhanh
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center g-3">
+                            <div class="col-md-3">
+                                <a href="/Admin/CreateProduct" class="btn btn-outline-primary btn-lg w-100 py-3">
+                                    <i class="fas fa-plus-circle fa-2x mb-2"></i><br>
+                                    Thêm Sản Phẩm Mới
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="/Products" class="btn btn-outline-success btn-lg w-100 py-3">
+                                    <i class="fas fa-eye fa-2x mb-2"></i><br>
+                                    Xem Website
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="/Identity/Account/Manage" class="btn btn-outline-info btn-lg w-100 py-3">
+                                    <i class="fas fa-user-cog fa-2x mb-2"></i><br>
+                                    Tài Khoản Admin
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-outline-danger btn-lg w-100 py-3" onclick="confirmLogout()">
+                                    <i class="fas fa-sign-out-alt fa-2x mb-2"></i><br>
+                                    Đăng Xuất
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        function confirmLogout() {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                window.location.href = '/Identity/Account/Logout';
+            }
+        }
+
+        // Add hover effects to management cards
+        document.querySelectorAll('.management-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+}

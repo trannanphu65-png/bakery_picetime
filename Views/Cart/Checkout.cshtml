@@ -1,0 +1,53 @@
+@model IEnumerable<PiceTimeFullMVC.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Thanh Toán";
+}
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h1 class="text-center mb-4" style="color: #FF6347;">Thanh Toán</h1>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5>Thông Tin Đặt Hàng</h5>
+                        <form method="post" asp-action="CompleteOrder">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Họ Tên</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Số Điện Thoại</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Địa Chỉ</label>
+                                <textarea class="form-control" id="address" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success">Đặt Hàng</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Tóm Tắt Đơn Hàng</h5>
+                        @foreach (var item in Model)
+                        {
+                            <p>@(item.Product?.Name ?? "Unknown Product") x @item.Quantity = @((item.Product?.Price ?? 0) * item.Quantity).ToString("C")</p>
+                        }
+                        <hr>
+                        <p><strong>Tổng: @Model.Sum(i => (i.Product?.Price ?? 0) * i.Quantity).ToString("C")</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
